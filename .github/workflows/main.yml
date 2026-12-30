@@ -1,0 +1,14 @@
+name: Build macOS plugin
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset macos -DCMAKE_COMPILE_WARNING_AS_ERROR=OFF
+      - run: cmake --build --preset macos
+      - run: ditto -c -k --keepParent build_macos/RelWithDebInfo/supermosh.plugin supermosh-mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: supermosh-mac
+          path: supermosh-mac.zip
